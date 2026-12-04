@@ -20,7 +20,6 @@ public class StockInfo implements IStockInfo {
   private String tickerSymbol;
   private LocalDate stockDate;
   private int quantity;
-  private static final String API_KEY = "MYWEKXDOJ1DOGTIH"; // Replace with your own API key
   private static final String API_URL_TEMPLATE = "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&outputsize=full&symbol=%s&apikey=%s&datatype=csv";
 
   /**
@@ -119,7 +118,12 @@ public class StockInfo implements IStockInfo {
   }
 
   public static String getApiKey() {
-    return API_KEY;
+    String apiKey = System.getenv("ALPHAVANTAGE_API_KEY");
+    if (apiKey == null || apiKey.isEmpty()) {
+      throw new IllegalStateException(
+              "Set the ALPHAVANTAGE_API_KEY environment variable to your Alpha Vantage API key.");
+    }
+    return apiKey;
   }
 
   @Override
