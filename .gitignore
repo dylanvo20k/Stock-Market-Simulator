@@ -1,0 +1,13 @@
+# Build output
+out/
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Archives
+*.zip
